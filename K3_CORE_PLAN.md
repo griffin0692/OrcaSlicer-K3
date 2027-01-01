@@ -12,7 +12,7 @@
 - Validation: 6,921 profile checks passed with no errors. Focused C++ tests for `nozzle_preset_capabilities` and `valid_nozzle_diameter_text` were added to `tests/libslic3r/test_multi_nozzle_diameter.cpp`.
 - Side-by-side packaging commit: `500a600e` (`Add side-by-side OrcaSlicer-K3 packaging`), pushed to `origin/k3-native`.
 - Build tools: CMake and x64 MSVC Build Tools installed. Boost, Eigen, and TBB dependency targets built successfully.
-- Build status: a core-only dependency loop is running; no C++ compilation or runtime slicing test has completed yet.
+- Build status: the core-only `libslic3r` and `libslic3r_tests` targets built successfully. The focused `[MultiNozzle]` tests passed: **820 assertions in 68 test cases**.
 
 ## Side-by-side packaging
 
@@ -56,10 +56,10 @@ The profile milestone does not yet provide native Creality KliTek behavior. The 
 ## Validation status
 
 - Profile JSON and cross-reference audit: 6,921 checks passed.
-- Focused C++ tests added for the K3 nozzle preset helper; they have not been compiled or run because the build tools are unavailable.
-- C++ compilation: blocked by missing `cmake`, `cl`, and `msbuild` on PATH and no existing build tree.
+- Focused C++ tests: **820 assertions in 68 test cases passed**.
+- C++ compilation: core-only `libslic3r` and `libslic3r_tests` built successfully.
 - Runtime slicing test: not started.
 
 ## Next build step
 
-Install or locate the Windows build toolchain, then use the repository's `build_win.bat` to build `libslic3r` and run `test_multi_nozzle_diameter` before continuing with `Preset.cpp` and `PresetBundle.cpp`.
+Port `Preset.cpp` and `PresetBundle.cpp` nozzle-type inheritance and variant selection, then enable the GUI build for the final side-by-side `OrcaSlicer-K3` executable and installer.

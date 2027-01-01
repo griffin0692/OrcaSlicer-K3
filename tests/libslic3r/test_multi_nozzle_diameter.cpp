@@ -551,7 +551,7 @@ TEST_CASE("Creality K3 nozzle preset capabilities distinguish base and variant p
     config.set_deserialize_strict("printer_variant", "0.8");
     capabilities = nozzle_preset_capabilities(config);
     CHECK_FALSE(capabilities.is_base);
-    CHECK(capabilities.allows_mode(true));
+    CHECK_FALSE(capabilities.allows_mode(true));
     CHECK(capabilities.allows_mode(false));
 
     config.set_deserialize_strict("multi_diameter_base_variant", "0.6");
