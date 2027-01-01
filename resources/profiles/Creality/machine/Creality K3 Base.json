@@ -357,7 +357,7 @@
   ],
   "z_offset": "0",
   "type": "machine",
-  "name": "Creality K3",
+  "name": "Creality K3 Base",
   "inherits": "fdm_creality_common",
   "from": "system",
   "setting_id": "K3-machine-base",

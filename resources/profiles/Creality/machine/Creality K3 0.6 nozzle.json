@@ -59,7 +59,7 @@
   ],
   "type": "machine",
   "name": "Creality K3 0.6 nozzle",
-  "inherits": "Creality K3",
+  "inherits": "Creality K3 Base",
   "from": "system",
   "setting_id": "K3-machine-0.6",
   "instantiation": "true",
