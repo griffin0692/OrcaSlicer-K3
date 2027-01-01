@@ -13,6 +13,8 @@
 - Side-by-side packaging commit: `500a600e` (`Add side-by-side OrcaSlicer-K3 packaging`), pushed to `origin/k3-native`.
 - Build tools: CMake and x64 MSVC Build Tools installed. Boost, Eigen, and TBB dependency targets built successfully.
 - Build status: the core-only `libslic3r` and `libslic3r_tests` targets built successfully. The focused `[MultiNozzle]` tests passed: **820 assertions in 68 test cases**.
+- GUI build: `OrcaSlicer_app_gui` and `OrcaSlicerUpdater` built successfully. The side-by-side executable is `build-k3/src/Release/orca-slicer.exe`.
+- Installer: `build-k3/OrcaSlicer-K3_Windows_Installer_V2.6.0-dev_x64.exe` (**141,935,633 bytes**) compiled with Inno Setup and passed the InnoUnpacker integrity test.
 
 ## Side-by-side packaging
 
@@ -57,9 +59,10 @@ The profile milestone does not yet provide native Creality KliTek behavior. The 
 
 - Profile JSON and cross-reference audit: 6,921 checks passed.
 - Focused C++ tests: **820 assertions in 68 test cases passed**.
-- C++ compilation: core-only `libslic3r` and `libslic3r_tests` built successfully.
+- C++ compilation: core-only `libslic3r` and `libslic3r_tests` built successfully; the GUI executable and updater helper also built successfully.
+- Installer integrity: InnoUnpacker test passed for `OrcaSlicer-K3_Windows_Installer_V2.6.0-dev_x64.exe`.
 - Runtime slicing test: not started.
 
 ## Next build step
 
-Port `Preset.cpp` and `PresetBundle.cpp` nozzle-type inheritance and variant selection, then enable the GUI build for the final side-by-side `OrcaSlicer-K3` executable and installer.
+Run the side-by-side installer and test a standard 0.4 mm K3 slice. Continue the `Preset.cpp` and `PresetBundle.cpp` nozzle-type inheritance and variant-selection port afterward.
