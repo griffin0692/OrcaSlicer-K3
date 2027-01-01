@@ -821,7 +821,7 @@ if "%build_slicer%" == "ON" (
         )
         set "installer_arch=_x64"
         if /I "%arch%" == "ARM64" set "installer_arch=_arm64"
-        set "installer_name=OrcaSlicer_Windows_Installer_V!orca_version!!installer_arch!.exe"
+        set "installer_name=OrcaSlicer-K3_Windows_Installer_V!orca_version!!installer_arch!.exe"
         set "installer_out=!build_full!\!installer_name!"
 
         REM Release builds sign the payload, the uninstaller and the installer;

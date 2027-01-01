@@ -65,14 +65,14 @@ Unicode true
 ; ${TrimNewLines}: the uninstaller reads the payload list line by line.
 !include "TextFunc.nsh"
 
-!define APP_NAME     "OrcaSlicer"
+!define APP_NAME     "OrcaSlicer-K3"
 !define APP_EXE      "orca-slicer.exe"
 ; current_install_flavour() in GUI_Utils.cpp calls a directory that holds this
 ; file beside the executable a Windows installer install.
 !define UNINST_EXE   "uninstall.exe"
 !define UNINST_KEY   "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_NAME}"
 ; The CPack-era installer recorded its tree only in this key's default value.
-!define LEGACY_KEY   "Software\SoftFever\OrcaSlicer"
+!define LEGACY_KEY   "Software\SoftFever\OrcaSlicer-K3"
 ; The tree a double-click lands on. A per-user install needs no token, so it is
 ; the default.
 !define PER_USER_DIR  "$LOCALAPPDATA\Programs\${APP_NAME}"

@@ -1401,12 +1401,12 @@ endif ()
 install(FILES ${CMAKE_SOURCE_DIR}/LICENSE.txt DESTINATION ".")
 configure_file(${LIBDIR}/dev-utils/platform/unix/fhs.hpp.in ${LIBDIR_BIN}/dev-utils/platform/unix/fhs.hpp)
 
-set (CPACK_PACKAGE_NAME "OrcaSlicer")
-set (CPACK_PACKAGE_VENDOR "SoftFever")
+set (CPACK_PACKAGE_NAME "OrcaSlicer-K3")
+set (CPACK_PACKAGE_VENDOR "OrcaSlicer-K3 Fork")
 set (CPACK_PACKAGE_VERSION_MAJOR "${ORCA_VERSION_MAJOR}")
 set (CPACK_PACKAGE_VERSION_MINOR "${ORCA_VERSION_MINOR}")
 set (CPACK_PACKAGE_VERSION_PATCH "${ORCA_VERSION_PATCH}")
-set (CPACK_PACKAGE_FILE_NAME "OrcaSlicer_Windows_Installer_V${SoftFever_VERSION}")
+set (CPACK_PACKAGE_FILE_NAME "OrcaSlicer-K3_Windows_Installer_V${SoftFever_VERSION}")
 # Suffix the name with the target arch so the x64 and arm64 builds differ. Same
 # CMAKE_SYSTEM_PROCESSOR mapping used by orcaslicer_copy_dlls() above.
 if (WIN32)
@@ -1416,16 +1416,16 @@ if (WIN32)
         string (APPEND CPACK_PACKAGE_FILE_NAME "_x64")
     endif ()
 endif ()
-set (CPACK_PACKAGE_DESCRIPTION_SUMMARY "Orca Slicer is an open source slicer for FDM printers")
-set (CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/OrcaSlicer/OrcaSlicer")
+set (CPACK_PACKAGE_DESCRIPTION_SUMMARY "OrcaSlicer-K3 is a side-by-side Creality K3 fork of Orca Slicer")
+set (CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/griffin0692/OrcaSlicer-K3")
 set (CPACK_PACKAGE_INSTALL_DIRECTORY ${CPACK_PACKAGE_NAME})
 set (CPACK_PACKAGE_CHECKSUM SHA256)
 # Name of the Apps & features entry the installer writes.
-set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "OrcaSlicer")
-set(CPACK_PACKAGE_EXECUTABLES "orca-slicer;OrcaSlicer")
+set (CPACK_PACKAGE_INSTALL_REGISTRY_KEY "OrcaSlicer-K3")
+set(CPACK_PACKAGE_EXECUTABLES "orca-slicer;OrcaSlicer-K3")
 set(CPACK_CREATE_DESKTOP_LINKS "orca-slicer")
 set (CPACK_RESOURCE_FILE_LICENSE ${CMAKE_SOURCE_DIR}/LICENSE.txt) # must also include in install command
-set (CPACK_WIX_UPGRADE_GUID "058245e8-20e0-4a95-9ab7-1acfe17ad511")
+set (CPACK_WIX_UPGRADE_GUID "6b1f4c2a-9d3e-4f7a-b8c5-1e2d3f4a5b6c")
 
 # The Windows installer is not a CPack generator: makensis runs
 # packaging/windows/orca-slicer.nsi over a tree staged with "cmake --install",

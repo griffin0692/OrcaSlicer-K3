@@ -12,6 +12,13 @@
 - Validation: 6,921 profile checks passed with no errors. Focused C++ tests for `nozzle_preset_capabilities` and `valid_nozzle_diameter_text` were added to `tests/libslic3r/test_multi_nozzle_diameter.cpp`.
 - Build blocker: `cmake`, `cl`, and `msbuild` are not on PATH, and there is no existing build tree. No C++ compilation or runtime slicing test has been performed yet.
 
+## Side-by-side packaging
+
+- Keep the default `orca-slicer.exe` filename so updater and process-launch paths remain compatible.
+- Use `OrcaSlicer-K3` as the app/display name and app key, giving the fork a separate `%APPDATA%\OrcaSlicer-K3` user-data directory and `OrcaSlicer-K3.conf` config file.
+- Use a separate `OrcaSlicer-K3` install directory and uninstall registry key.
+- Name the installer `OrcaSlicer-K3_Windows_Installer_V<version>_<arch>.exe`.
+
 ## Remaining core work
 
 The profile milestone does not yet provide native Creality KliTek behavior. The following areas need to be ported and tested:
