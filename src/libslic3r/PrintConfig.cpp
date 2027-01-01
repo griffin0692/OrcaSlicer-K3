@@ -1150,7 +1150,7 @@ bool is_creality_k3_printer_model(const std::string &printer_model)
 }
 } // namespace
 
-bool valid_nozzle_diameter_text(const std::string &value, double *parsed = nullptr)
+bool valid_nozzle_diameter_text(const std::string &value, double *parsed)
 {
     if (value.empty())
         return false;

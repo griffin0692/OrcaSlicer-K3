@@ -19,6 +19,7 @@ struct NozzlePresetCapabilities {
     bool restore_multi(bool remembered) const { return allows_mode(true) && (mode == "multi" || remembered); }
 };
 
+bool valid_nozzle_diameter_text(const std::string &value, double *parsed = nullptr);
 NozzlePresetCapabilities nozzle_preset_capabilities(const ConfigOptionResolver &printer);
 
 } // namespace Slic3r

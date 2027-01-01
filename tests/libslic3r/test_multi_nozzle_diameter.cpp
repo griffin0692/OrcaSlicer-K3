@@ -12,6 +12,7 @@
 #include "libslic3r/MachineTopology.hpp"
 #include "libslic3r/PrintConfig.hpp"
 #include "libslic3r/MultiNozzleUtils.hpp"
+#include "libslic3r/NozzlePreset.hpp"
 #include "libslic3r/AdaptiveLayerMerge.hpp"
 #include "libslic3r/FilamentGroup.hpp"
 #include "libslic3r/FilamentGroupUtils.hpp"
@@ -525,4 +526,51 @@ TEST_CASE("sync_mixed_filament_nozzle_diameters gives a mixed slot the size its 
         sync_mixed_filament_nozzle_diameters(config);
         CHECK(map() == std::vector<std::string>{"0.6", "", ""});
     }
+}
+
+TEST_CASE("Creality K3 nozzle preset capabilities distinguish base and variant presets", "[MultiNozzle]")
+{
+    DynamicPrintConfig config;
+    config.set_deserialize_strict("printer_model", "Creality K3");
+    config.set_deserialize_strict("printer_nozzle_types", "0.4:Standard,0.2:Standard,0.6:Standard,0.8:Standard");
+
+    NozzlePresetCapabilities capabilities = nozzle_preset_capabilities(config);
+    CHECK(capabilities.base_variant == "0.4");
+    CHECK(capabilities.mode.empty());
+    CHECK_FALSE(capabilities.is_base);
+    CHECK(capabilities.supports_multi_diameter());
+    CHECK_FALSE(capabilities.allows_mode(true));
+    CHECK(capabilities.allows_mode(false));
+
+    config.set_deserialize_strict("printer_variant", "0.4");
+    capabilities = nozzle_preset_capabilities(config);
+    CHECK(capabilities.is_base);
+    CHECK(capabilities.allows_mode(true));
+    CHECK(capabilities.allows_mode(false));
+
+    config.set_deserialize_strict("printer_variant", "0.8");
+    capabilities = nozzle_preset_capabilities(config);
+    CHECK_FALSE(capabilities.is_base);
+    CHECK(capabilities.allows_mode(true));
+    CHECK(capabilities.allows_mode(false));
+
+    config.set_deserialize_strict("multi_diameter_base_variant", "0.6");
+    config.set_deserialize_strict("printer_variant", "0.6");
+    capabilities = nozzle_preset_capabilities(config);
+    CHECK(capabilities.base_variant == "0.6");
+    CHECK(capabilities.is_base);
+}
+
+TEST_CASE("valid_nozzle_diameter_text accepts only positive decimal nozzle diameters", "[MultiNozzle]")
+{
+    double value = 0.;
+    CHECK(valid_nozzle_diameter_text("0.4", &value));
+    CHECK(value == Catch::Approx(0.4));
+    CHECK(valid_nozzle_diameter_text("0.60"));
+    CHECK_FALSE(valid_nozzle_diameter_text(""));
+    CHECK_FALSE(valid_nozzle_diameter_text("0.4.0"));
+    CHECK_FALSE(valid_nozzle_diameter_text("abc"));
+    CHECK_FALSE(valid_nozzle_diameter_text("0"));
+    CHECK_FALSE(valid_nozzle_diameter_text("-0.4"));
+    CHECK_FALSE(valid_nozzle_diameter_text("0.4 "));
 }
