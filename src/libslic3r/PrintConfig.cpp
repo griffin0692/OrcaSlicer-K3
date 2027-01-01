@@ -7472,6 +7472,45 @@ void PrintConfigDef::init_fff_params()
     def->set_default_value(new ConfigOptionString(""));
     def->cli = ConfigOptionDef::nocli;
 
+    // Creality K3/KliTek profile compatibility. These options are registered so Creality Print profiles load;
+    // the slicing behavior that consumes them is ported separately.
+    for (const char *key : {"printer_nozzle_types", "print_nozzle_types", "filament_nozzle_types",
+                            "filament_allowed_nozzle_variants", "nozzle_variant_ids", "variant_id"}) {
+        def = this->add(key, coStrings);
+        def->mode = comDevelop;
+        def->set_default_value(new ConfigOptionStrings{});
+        def->cli = ConfigOptionDef::nocli;
+    }
+    for (const char *key : {"nozzle_variant_extruder_ids", "nozzle_variant_indices", "variant_index",
+                            "printer_nozzle_variant", "print_nozzle_variant", "filament_nozzle_variant"}) {
+        def = this->add(key, coInts);
+        def->mode = comDevelop;
+        def->set_default_value(new ConfigOptionInts{});
+        def->cli = ConfigOptionDef::nocli;
+    }
+    def = this->add("multi_diameter_base_variant", coString);
+    def->mode = comDevelop;
+    def->set_default_value(new ConfigOptionString(""));
+    def->cli = ConfigOptionDef::nocli;
+    def = this->add("filament_replacement_pending", coBools);
+    def->mode = comDevelop;
+    def->set_default_value(new ConfigOptionBools{});
+    def->cli = ConfigOptionDef::nocli;
+    def = this->add("support_filament_nozzle_mapping", coBool);
+    def->mode = comDevelop;
+    def->set_default_value(new ConfigOptionBool{false});
+    def->cli = ConfigOptionDef::nocli;
+    def = this->add("nozzle_variant_diameters", coFloats);
+    def->mode = comDevelop;
+    def->set_default_value(new ConfigOptionFloats{});
+    def->cli = ConfigOptionDef::nocli;
+    def = this->add("nozzle_variant_volume_types", coEnums);
+    def->mode = comDevelop;
+    def->enum_keys_map = &ConfigOptionEnum<NozzleVolumeType>::get_enum_values();
+    def->enum_values = {"Standard", "High Flow", "Hybrid", "TPU High Flow"};
+    def->set_default_value(new ConfigOptionEnumsGeneric{NozzleVolumeType::nvtStandard});
+    def->cli = ConfigOptionDef::nocli;
+
     def = this->add("extruder_nozzle_diameter", coFloats);
     def->label = "Extruder nozzle diameter";
     def->tooltip = "Per-slot nozzle diameter, flat list in physical nozzle order. Lets one extruder mix "
