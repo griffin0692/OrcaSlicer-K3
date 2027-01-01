@@ -10,7 +10,9 @@
 - Helper tests commit: `eff1066c` (`Test Creality K3 nozzle preset capabilities`), pushed to `origin/k3-native`.
 - The profile milestone contains the K3 machine model, base machine profile, four nozzle-specific machine profiles, and the current CrealityPrint K3 process/filament profiles converted to the OrcaSlicer schema.
 - Validation: 6,921 profile checks passed with no errors. Focused C++ tests for `nozzle_preset_capabilities` and `valid_nozzle_diameter_text` were added to `tests/libslic3r/test_multi_nozzle_diameter.cpp`.
-- Build blocker: `cmake`, `cl`, and `msbuild` are not on PATH, and there is no existing build tree. No C++ compilation or runtime slicing test has been performed yet.
+- Side-by-side packaging commit: `500a600e` (`Add side-by-side OrcaSlicer-K3 packaging`), pushed to `origin/k3-native`.
+- Build tools: CMake and x64 MSVC Build Tools installed. Boost, Eigen, and TBB dependency targets built successfully.
+- Build status: a core-only dependency loop is running; no C++ compilation or runtime slicing test has completed yet.
 
 ## Side-by-side packaging
 
