@@ -1,0 +1,83 @@
+{
+  "deretraction_speed": [
+    "40",
+    "40",
+    "40",
+    "40"
+  ],
+  "max_layer_height": [
+    "0.28",
+    "0.28",
+    "0.28",
+    "0.28"
+  ],
+  "min_layer_height": [
+    "0.08",
+    "0.08",
+    "0.08",
+    "0.08"
+  ],
+  "nozzle_diameter": [
+    "0.4",
+    "0.4",
+    "0.4",
+    "0.4"
+  ],
+  "retract_length_toolchange": [
+    "0.8",
+    "0.8",
+    "0.8",
+    "0.8"
+  ],
+  "retraction_length": [
+    "0.8",
+    "0.8",
+    "0.8",
+    "0.8"
+  ],
+  "retraction_minimum_travel": [
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "retraction_speed": [
+    "40",
+    "40",
+    "40",
+    "40"
+  ],
+  "default_print_profile": "0.20mm Standard @Creality K3 0.4 nozzle",
+  "default_filament_profile": [
+    "Hyper PLA @Creality K3 0.4 nozzle"
+  ],
+  "type": "machine",
+  "name": "Creality K3 0.4 nozzle",
+  "inherits": "Creality K3",
+  "from": "system",
+  "setting_id": "K3-machine-0.4",
+  "instantiation": "true",
+  "version": "2.5.5",
+  "printer_model": "Creality K3",
+  "printer_variant": "0.4",
+  "printer_settings_id": "Creality",
+  "extruder_max_nozzle_count": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "extruder_nozzle_count": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "extruder_nozzle_diameter": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "multi_nozzle_diameter_mode": "1"
+}

@@ -1,0 +1,42 @@
+{
+  "source": "C:\\Users\\Corey\\Documents\\OrcaSlicer-K3-Fork\\CrealityPrint\\resources\\profiles\\Creality",
+  "target_branch": "k3-native",
+  "source_counts": {
+    "machine": 6,
+    "process": 22,
+    "filament": 199
+  },
+  "omitted_fields": {
+    "filament": [
+      "filament_allowed_nozzle_variants",
+      "filament_nozzle_types"
+    ],
+    "process": [
+      "arc_tolerance",
+      "preheat_temperature_delta",
+      "print_nozzle_types"
+    ],
+    "machine": [
+      "default_flush_multiplier",
+      "flush_box_first_clean_length",
+      "flush_box_need_clean_length",
+      "flush_box_need_clean_length_max",
+      "machine_is_belt",
+      "multi_diameter_base_variant",
+      "printer_nozzle_types",
+      "support_filament_nozzle_mapping"
+    ]
+  },
+  "notes": [
+    "First fork milestone: native K3 profiles using the OrcaSlicer schema.",
+    "Creality-only nozzle variant and KliTek fields are excluded and listed in omitted_fields.",
+    "Four-extruder arrays and Orca string extruder IDs are normalized for OrcaSlicer."
+  ],
+  "missing_default_materials": [],
+  "output_counts": {
+    "machine_models": 1,
+    "machine_profiles": 5,
+    "process_profiles": 22,
+    "filament_profiles": 199
+  }
+}

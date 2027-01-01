@@ -1,0 +1,10 @@
+{
+  "checks": 6921,
+  "errors": [],
+  "counts": {
+    "machine_models": 1,
+    "machine_profiles": 5,
+    "process_profiles": 22,
+    "filament_profiles": 199
+  }
+}
