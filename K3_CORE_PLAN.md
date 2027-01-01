@@ -5,8 +5,12 @@
 - GitHub fork: `griffin0692/OrcaSlicer-K3`
 - Local branch: `k3-native`
 - Profile milestone commit: `3f8f3829` (`Add native Creality K3 profiles`), pushed to `origin/k3-native`.
+- Core schema commit: `3da0f1ab` (`Register Creality K3 nozzle config fields`), pushed to `origin/k3-native`.
+- Preset helper commit: `356ce0ce` (`Port Creality K3 nozzle preset capabilities`), pushed to `origin/k3-native`.
+- Helper tests commit: `eff1066c` (`Test Creality K3 nozzle preset capabilities`), pushed to `origin/k3-native`.
 - The profile milestone contains the K3 machine model, base machine profile, four nozzle-specific machine profiles, and the current CrealityPrint K3 process/filament profiles converted to the OrcaSlicer schema.
-- Validation: 6,921 checks passed with no errors. No C++ build or runtime slicing test has been performed yet.
+- Validation: 6,921 profile checks passed with no errors. Focused C++ tests for `nozzle_preset_capabilities` and `valid_nozzle_diameter_text` were added to `tests/libslic3r/test_multi_nozzle_diameter.cpp`.
+- Build blocker: `cmake`, `cl`, and `msbuild` are not on PATH, and there is no existing build tree. No C++ compilation or runtime slicing test has been performed yet.
 
 ## Remaining core work
 
@@ -43,5 +47,10 @@ The profile milestone does not yet provide native Creality KliTek behavior. The 
 ## Validation status
 
 - Profile JSON and cross-reference audit: 6,921 checks passed.
-- C++ compilation: not started.
+- Focused C++ tests added for the K3 nozzle preset helper; they have not been compiled or run because the build tools are unavailable.
+- C++ compilation: blocked by missing `cmake`, `cl`, and `msbuild` on PATH and no existing build tree.
 - Runtime slicing test: not started.
+
+## Next build step
+
+Install or locate the Windows build toolchain, then use the repository's `build_win.bat` to build `libslic3r` and run `test_multi_nozzle_diameter` before continuing with `Preset.cpp` and `PresetBundle.cpp`.
