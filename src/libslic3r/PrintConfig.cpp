@@ -1,4 +1,5 @@
 #include "PrintConfig.hpp"
+#include "NozzlePreset.hpp"
 #include "CommonDefs.hpp"
 #include "Point.hpp"
 #include "Polygon.hpp"
@@ -1134,6 +1135,77 @@ void sync_mixed_filament_nozzle_diameters(DynamicPrintConfig &config)
         if (valid)
             selected->values[index] = common;
     }
+}
+
+namespace {
+bool is_creality_k3_printer_model(const std::string &printer_model)
+{
+    std::string normalized = printer_model;
+    std::transform(normalized.begin(), normalized.end(), normalized.begin(),
+                   [](unsigned char c) { return std::tolower(c); });
+    boost::replace_all(normalized, "_", " ");
+    boost::replace_all(normalized, "-", " ");
+    boost::trim(normalized);
+    return normalized == "creality k3";
+}
+} // namespace
+
+bool valid_nozzle_diameter_text(const std::string &value, double *parsed = nullptr)
+{
+    if (value.empty())
+        return false;
+    size_t dots = 0, digits = 0;
+    for (char c : value) {
+        if (c == '.') {
+            if (++dots > 1)
+                return false;
+        } else if (c >= '0' && c <= '9') {
+            ++digits;
+        } else {
+            return false;
+        }
+    }
+    if (digits == 0)
+        return false;
+    std::istringstream input(value);
+    input.imbue(std::locale::classic());
+    double diameter = 0.;
+    input >> std::noskipws >> diameter;
+    const auto *definition = print_config_def.get("nozzle_diameter");
+    if (!input || !input.eof() || !std::isfinite(diameter) || diameter <= 0. ||
+        definition == nullptr || diameter > definition->max)
+        return false;
+    if (parsed != nullptr)
+        *parsed = diameter;
+    return true;
+}
+
+NozzlePresetCapabilities nozzle_preset_capabilities(const ConfigOptionResolver &printer)
+{
+    NozzlePresetCapabilities result;
+    const auto *types = printer.option<ConfigOptionStrings>("printer_nozzle_types");
+    if (types == nullptr || types->empty())
+        return result;
+
+    if (const auto *mode = printer.option<ConfigOptionString>("printer_nozzle_diameter_mode"))
+        result.mode = mode->value;
+    const auto *model = printer.option<ConfigOptionString>("printer_model");
+    if (model == nullptr || model->value.empty())
+        return result;
+    const auto *base = printer.option<ConfigOptionString>("multi_diameter_base_variant");
+    if (base != nullptr && !base->value.empty())
+        result.base_variant = base->value;
+    else if (is_creality_k3_printer_model(model->value))
+        result.base_variant = "0.4";
+
+    double expected, actual;
+    if (!valid_nozzle_diameter_text(result.base_variant, &expected)) {
+        result.base_variant.clear();
+        return result;
+    }
+    const auto *variant = printer.option<ConfigOptionString>("printer_variant");
+    result.is_base = variant && valid_nozzle_diameter_text(variant->value, &actual) && std::abs(actual - expected) < EPSILON;
+    return result;
 }
 
 bool multi_nozzle_diameter_mode_enabled(const ConfigOptionResolver &config)

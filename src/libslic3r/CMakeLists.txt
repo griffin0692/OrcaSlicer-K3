@@ -614,6 +614,7 @@ set(lisbslic3r_sources
     FilamentGroupUtils.cpp
     MultiNozzleUtils.hpp
     MultiNozzleUtils.cpp
+    NozzlePreset.hpp
     MachineTopology.hpp
     MachineTopology.cpp
     GCode/ToolOrderUtils.hpp
